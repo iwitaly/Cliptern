@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>Cliptern</title>
+    <link>https://github.com/iwitaly/Cliptern/releases</link>
+    <sparkle:bundleIdentifier>io.iwitaly.MaccyExtended</sparkle:bundleIdentifier>
+    <item>
+      <title>Cliptern 3.2.0</title>
+      <pubDate>Thu, 31 Dec 2026 14:25:40 +0000</pubDate>
+      <sparkle:version>72</sparkle:version>
+      <sparkle:shortVersionString>3.2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p><a href="https://github.com/iwitaly/Cliptern/releases/tag/v3.2.0">What's new in Cliptern 3.2.0</a></p>]]></description>
+      <enclosure url="https://github.com/iwitaly/Cliptern/releases/download/v3.2.0/Cliptern-3.2.0.dmg" length="8445970" type="application/octet-stream" sparkle:edSignature="kbY6t2VP5xKkQnPoqzI53ZOX97zbwDPcmwQaXi0fyVaGxghOUogfRFoIhDqZg5VIO9Q3Xg12j+T6gKhfiO+lAw=="></enclosure>
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: VhYy661Jmc/u788oH+I4jtwqhZEXHtrAWan5E9j32zp50SgPRVo8ghR6tKqgx5r5KyWI6/hHMxAraM4GSePVCw==
+length: 1310
+-->
