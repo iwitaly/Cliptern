@@ -50,3 +50,16 @@ swiftc Cliptern/ShelfCommands.swift Tests/ShelfCommandsTests.swift -o "$test_dir
 ## Package a disk image
 
 Run `./scripts/package-dmg.sh` or start [Test and package Cliptern](../.github/workflows/package.yml) manually in GitHub Actions. The script builds a universal app without using your personal signing identity, creates the disk image, verifies the mounted app and writes a SHA-256 file alongside it in `artifacts/`.
+
+## Publish a signed update
+
+The public configuration uses Sparkle 2, the installer and downloader XPC services, and a signed appcast bound to Cliptern's bundle identifier. Debug builds and the personal installer use the local channel. They never start Sparkle. The application itself has no outgoing network entitlement.
+
+1. Increase both the version and the integer build number for each release. Keep the bundle identifier and Sparkle public key stable.
+2. Build the universal DMG. For a Developer ID release, set `CLIPTERN_DEVELOPER_IDENTITY` to the Developer ID Application certificate fingerprint and `CLIPTERN_NOTARY_PROFILE` to the notarytool Keychain profile before packaging. The default public package is ad hoc signed and has no Apple notarization.
+3. On the signing Mac, verify the mounted image and use the app inside that image with the final DMG. Set `SPARKLE_BIN` to the official Sparkle distribution's `bin` folder. The signing script looks up the Keychain account `io.iwitaly.Cliptern` by default. For a protected key file outside the checkout, set `CLIPTERN_SPARKLE_KEY_FILE` to the file path. Keep a secure backup of the key. Losing it breaks the update chain.
+4. Run `scripts/sign-update.sh /Volumes/Cliptern/Cliptern.app artifacts/Cliptern-X.Y.Z.dmg` with the actual version. The script checks the signature with the public key embedded in the app, signs the feed and verifies it.
+5. Upload the exact DMG and SHA-256 file to GitHub Releases at tag `vX.Y.Z`. Verify the public download against the checksum before publishing the generated `appcast.xml` at the root of the `updates` branch. Copy it byte for byte. Editing signed XML breaks the signature.
+6. Compare the [live feed](https://raw.githubusercontent.com/iwitaly/Cliptern/updates/appcast.xml) with the local file. Test with an older public build and update the Homebrew cask checksum and version.
+
+Only the public verification key belongs in the repository. Keep the private signing key and any notarization credentials off public build runners.

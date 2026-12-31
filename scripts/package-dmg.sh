@@ -5,7 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/identity.sh
 source scripts/sparkle-signing.sh
-work=$(mktemp -d "${TMPDIR:-/tmp}/cliptern-dmg.XXXXXXXX")
+tmp_root="${TMPDIR:-/tmp}"
+work=$(mktemp -d "${tmp_root%/}/cliptern-dmg.XXXXXXXX")
 mount="$work/volume"
 cleanup() {
   if [[ -d "$mount/Cliptern.app" ]]; then
@@ -21,9 +22,10 @@ if [[ -z "$identity" && -z "$profile" ]]; then
   signing=adhoc
   identity=-
   adhoc_entitlements "$work/adhoc.entitlements"
-  echo "CLIPTERN_ENTITLEMENTS = $work/adhoc.entitlements" > "$work/Signing.xcconfig"
+  entitlements="$work/adhoc.entitlements"
 else
   signing=developer-id
+  entitlements="$PWD/Cliptern/Cliptern.entitlements"
   identity="$(printf '%s' "$identity" | tr '[:lower:]' '[:upper:]')"
   if [[ ! "$identity" =~ ^[0-9A-F]{40}$ || -z "$profile" ]]; then
     echo "Supply both CLIPTERN_DEVELOPER_IDENTITY and CLIPTERN_NOTARY_PROFILE." >&2
@@ -34,7 +36,7 @@ else
     exit 1
   fi
 fi
-cat >> "$work/Signing.xcconfig" <<EOF
+cat > "$work/Signing.xcconfig" <<EOF
 CODE_SIGN_STYLE = Manual
 CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO
 CODE_SIGN_IDENTITY = $identity
@@ -43,7 +45,7 @@ EOF
 xcodebuild -quiet -project Cliptern.xcodeproj -scheme Cliptern -configuration Release \
   -destination 'generic/platform=macOS' -derivedDataPath "$derived" \
   -onlyUsePackageVersionsFromResolvedFile 'ARCHS=arm64 x86_64' ONLY_ACTIVE_ARCH=NO \
-  -xcconfig "$work/Signing.xcconfig" CLIPTERN_UPDATE_CHANNEL=public build
+  -xcconfig "$work/Signing.xcconfig" CLIPTERN_ENTITLEMENTS="$entitlements" CLIPTERN_UPDATE_CHANNEL=public build
 
 app="$derived/Build/Products/Release/Cliptern.app"
 plist="$app/Contents/Info.plist"
