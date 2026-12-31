@@ -1,0 +1,10 @@
+xcuserdata/
+Cliptern.xcodeproj/project.xcworkspace/xcshareddata
+.idea
+.DS_Store
+
+.build*/
+.package-cache/
+artifacts/
+/Signing.local
+/*.app/

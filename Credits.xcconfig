@@ -1,0 +1,11 @@
+// Cliptern builds on Maccy by Alex Rodionov and the Maccy contributors.
+// https://github.com/p0deje/Maccy — MIT license, see LICENSE.
+//
+// Published by Cliptern under its original development name. The signing
+// identity, sandbox container and user preferences depend on this bundle ID.
+PRODUCT_BUNDLE_IDENTIFIER = io.iwitaly.MaccyExtended
+CLIPTERN_PREVIOUS_NAME = Maccy Extended
+
+// Older history records can contain the upstream clipboard replay marker.
+// Accept it when reading those records. New copies use Cliptern's marker.
+CLIPTERN_PREVIOUS_PASTEBOARD_TYPE = org.p0deje.Maccy

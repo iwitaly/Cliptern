@@ -1,0 +1,6 @@
+project: Cliptern.xcodeproj
+retain_objc_accessible: true
+schemes:
+- Cliptern
+targets:
+- Cliptern
