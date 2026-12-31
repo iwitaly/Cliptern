@@ -4,7 +4,7 @@
   <p><strong>A free, open-source clipboard manager for macOS.</strong><br>
   Press <kbd>⇧⌘V</kbd> to browse your clips across the bottom of the screen.</p>
   <p>
-    <a href="https://github.com/iwitaly/Cliptern/releases/download/v3.1.3/Cliptern-3.1.3.dmg"><strong>Download for Mac</strong></a> ·
+    <a href="https://github.com/iwitaly/Cliptern/releases/download/v3.2.0/Cliptern-3.2.0.dmg"><strong>Download for Mac</strong></a> ·
     <a href="#install">Homebrew</a> ·
     <a href="https://github.com/iwitaly/Cliptern/releases">Release notes</a> ·
     <a href="README.zh-CN.md">简体中文</a>
@@ -32,7 +32,7 @@ brew install --cask iwitaly/tap/cliptern
 
 **Disk image**
 
-[Download Cliptern 3.1.3](https://github.com/iwitaly/Cliptern/releases/download/v3.1.3/Cliptern-3.1.3.dmg), open the disk image and drag **Cliptern** into **Applications**. Eject the image.
+[Download Cliptern 3.2.0](https://github.com/iwitaly/Cliptern/releases/download/v3.2.0/Cliptern-3.2.0.dmg), open the disk image and drag **Cliptern** into **Applications**. Eject the image.
 
 > [!IMPORTANT]
 > The public build is ad hoc signed and has not been notarized by Apple. macOS may block the first launch. If you already use a personally signed build of Cliptern, [update it in place](docs/BUILDING.md) to keep your signing identity and avoid a second copy.
@@ -40,17 +40,23 @@ brew install --cask iwitaly/tap/cliptern
 <details>
 <summary>Verify the disk image or update Cliptern</summary>
 
-Download the [SHA-256 file](https://github.com/iwitaly/Cliptern/releases/download/v3.1.3/Cliptern-3.1.3.dmg.sha256) into the same folder as the disk image. From that folder, run
+Download the [SHA-256 file](https://github.com/iwitaly/Cliptern/releases/download/v3.2.0/Cliptern-3.2.0.dmg.sha256) into the same folder as the disk image. From that folder, run
 
 ```sh
-shasum -a 256 -c Cliptern-3.1.3.dmg.sha256
+shasum -a 256 -c Cliptern-3.2.0.dmg.sha256
 ```
 
-You should see `Cliptern-3.1.3.dmg: OK`. A matching checksum confirms that the file matches the published download. If macOS blocks the app, only allow it in **System Settings → Privacy & Security** if you trust the source.
-
-To update a Homebrew installation, run `brew upgrade --cask iwitaly/tap/cliptern`. For a manual installation, quit Cliptern and replace the app in Applications with the [latest release](https://github.com/iwitaly/Cliptern/releases/latest).
+You should see `Cliptern-3.2.0.dmg: OK`. A matching checksum confirms that the file matches the published download. If macOS blocks the app, only allow it in **System Settings → Privacy & Security** if you trust the source.
 
 </details>
+
+## Updates
+
+Public builds from **3.2.0** check for updates once a day. Choose **Check for Updates…** in the shelf’s **⋯** menu to check now. Under **Settings → General → Updates**, turn on **Automatically install updates** to install in the background when possible. Automatic installation is off by default.
+
+If you have 3.1.x, upgrade once with `brew upgrade --cask --greedy-auto-updates iwitaly/tap/cliptern` or quit Cliptern and replace the existing app with the new DMG version. Keep a single copy. Switching signing identities can cause macOS to request permissions again. [Personally signed builds](docs/BUILDING.md) use the local installer and stay on their own signing identity.
+
+[Sparkle](https://sparkle-project.org/) downloads a signed update feed and verifies each update before extraction. A separate helper contacts GitHub. Update checks send no clipboard content. The Sparkle signature authenticates the update to Cliptern and is separate from Apple notarization.
 
 ## First launch
 

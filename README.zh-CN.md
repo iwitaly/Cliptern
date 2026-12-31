@@ -4,7 +4,7 @@
   <p><strong>适用于 macOS 的免费开源剪贴板管理器</strong><br>
   按 <kbd>⇧⌘V</kbd>，在屏幕底部浏览复制过的内容。</p>
   <p>
-    <a href="https://github.com/iwitaly/Cliptern/releases/download/v3.1.3/Cliptern-3.1.3.dmg"><strong>下载 Mac 版</strong></a> ·
+    <a href="https://github.com/iwitaly/Cliptern/releases/download/v3.2.0/Cliptern-3.2.0.dmg"><strong>下载 Mac 版</strong></a> ·
     <a href="#安装">Homebrew</a> ·
     <a href="https://github.com/iwitaly/Cliptern/releases">版本记录</a> ·
     <a href="README.md">English</a>
@@ -30,7 +30,7 @@ brew install --cask iwitaly/tap/cliptern
 
 **磁盘映像**
 
-[下载 Cliptern 3.1.3](https://github.com/iwitaly/Cliptern/releases/download/v3.1.3/Cliptern-3.1.3.dmg)，打开 DMG，将 **Cliptern** 拖到「应用程序」文件夹，然后推出磁盘映像。
+[下载 Cliptern 3.2.0](https://github.com/iwitaly/Cliptern/releases/download/v3.2.0/Cliptern-3.2.0.dmg)，打开 DMG，将 **Cliptern** 拖到「应用程序」文件夹，然后推出磁盘映像。
 
 > [!IMPORTANT]
 > 公开版本采用临时签名（ad hoc），未经 Apple 公证。macOS 可能会阻止首次启动。如果你使用的是通过个人证书签名的 Cliptern，请[原地更新](docs/BUILDING.md)，以保留签名身份并避免重复安装。
@@ -38,17 +38,23 @@ brew install --cask iwitaly/tap/cliptern
 <details>
 <summary>校验下载文件和更新应用</summary>
 
-将 [SHA-256 校验文件](https://github.com/iwitaly/Cliptern/releases/download/v3.1.3/Cliptern-3.1.3.dmg.sha256) 与 DMG 放在同一文件夹中，在该目录运行以下命令。
+将 [SHA-256 校验文件](https://github.com/iwitaly/Cliptern/releases/download/v3.2.0/Cliptern-3.2.0.dmg.sha256) 与 DMG 放在同一文件夹中，在该目录运行以下命令。
 
 ```sh
-shasum -a 256 -c Cliptern-3.1.3.dmg.sha256
+shasum -a 256 -c Cliptern-3.2.0.dmg.sha256
 ```
 
-如果看到 `Cliptern-3.1.3.dmg: OK`，说明文件与发布的校验值一致。若系统阻止打开应用，请仅在信任来源时前往「系统设置 → 隐私与安全性」允许打开。
-
-用 Homebrew 安装的用户可运行 `brew upgrade --cask iwitaly/tap/cliptern` 更新。手动安装的用户可退出 Cliptern，下载[最新版本](https://github.com/iwitaly/Cliptern/releases/latest)，替换「应用程序」中的旧版本。
+如果看到 `Cliptern-3.2.0.dmg: OK`，说明文件与发布的校验值一致。若系统阻止打开应用，请仅在信任来源时前往「系统设置 → 隐私与安全性」允许打开。
 
 </details>
+
+## 自动更新
+
+从 **3.2.0** 起，公开发行版每天检查一次更新。点击面板 **⋯ → Check for Updates…** 可立即检查。若要在后台自动安装，请前往 **Settings → General → Updates**，开启 **Automatically install updates**。该选项默认关闭。
+
+3.1.x 用户需要先手动升级一次。通过 Homebrew 安装的用户可运行 `brew upgrade --cask --greedy-auto-updates iwitaly/tap/cliptern`。通过 DMG 安装的用户请退出 Cliptern 后替换原应用，仅保留一份。切换签名身份时，macOS 可能重新请求权限。[个人签名版本](docs/BUILDING.md) 使用本地更新脚本，保留原有签名身份。
+
+[Sparkle](https://sparkle-project.org/) 使用独立的下载服务访问 GitHub，验证更新列表的签名，并在解压前验证更新文件。更新检查不会发送剪贴板内容。Sparkle 更新签名与 Apple 公证是两项独立的验证。
 
 ## 首次使用
 

@@ -21,6 +21,16 @@ sign_sparkle_app() {
   codesign "${flags[@]}" --preserve-metadata=entitlements "$app"
 }
 
+# Xcode 27 and earlier lipo versions differ in how they parse -verify_arch.
+verify_universal_binary() {
+  local arches
+  arches="$(lipo -archs "$1")"
+  [[ " $arches " == *" arm64 "* && " $arches " == *" x86_64 "* ]] || {
+    echo "Missing architecture in $1 ($arches)" >&2
+    return 1
+  }
+}
+
 verify_sparkle_app() {
   local app="$1" channel="$2" signing="$3"
   local plist="$app/Contents/Info.plist" binary="$app/Contents/MacOS/Cliptern"
@@ -39,13 +49,13 @@ verify_sparkle_app() {
     executable=$(plutil -extract CFBundleExecutable raw "$helper/Contents/Info.plist")
     [[ -x "$helper/Contents/MacOS/$executable" ]]
     if [[ "$channel" == public ]]; then
-      lipo "$helper/Contents/MacOS/$executable" -verify_arch arm64 x86_64
+      verify_universal_binary "$helper/Contents/MacOS/$executable"
     fi
   done
   [[ -x "$root/Sparkle" && -x "$root/Autoupdate" ]]
   if [[ "$channel" == public ]]; then
     for executable in "$binary" "$root/Sparkle" "$root/Autoupdate"; do
-      lipo "$executable" -verify_arch arm64 x86_64
+      verify_universal_binary "$executable"
     done
   fi
   entitlements=$(codesign --display --xml --entitlements - "$app" 2>/dev/null | plutil -convert xml1 -o - -)
