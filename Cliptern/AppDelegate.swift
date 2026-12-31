@@ -4,7 +4,7 @@ import SwiftUI
 
 class AppDelegate: NSObject, NSApplicationDelegate {
   nonisolated static let isTesting = CommandLine.arguments.contains("enable-testing")
-  var panel: FloatingPanel<ContentView>!
+  var panel: FloatingPanel!
 
   @objc
   private lazy var statusItem: NSStatusItem = {
@@ -138,7 +138,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     disableUnusedGlobalHotkeys()
     Task { try? await AppState.shared.history.load() }
 
-    panel = FloatingPanel { ContentView() }
+    panel = FloatingPanel(shelfHeight: Defaults[.shelfHeight])
   }
 
   func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

@@ -2,17 +2,15 @@ import Defaults
 import SwiftUI
 
 /// A nonactivating panel keeps the document that receives the paste frontmost.
-final class FloatingPanel<Content: View>: NSPanel {
+final class FloatingPanel: NSPanel {
   private(set) var isPresented = false
-  private let makeContent: @MainActor () -> Content
   private var inspector: ShelfPreviewPanel?
   private var pendingClose: UUID?
   var isShelfPreviewVisible: Bool { inspector?.isVisible == true }
 
-  init(view: @escaping @MainActor () -> Content) {
-    makeContent = view
+  init(shelfHeight: CGFloat) {
     super.init(
-      contentRect: Self.shelfFrame(on: NSScreen.main?.frame ?? .zero, height: Defaults[.shelfHeight]),
+      contentRect: Self.shelfFrame(on: NSScreen.main?.frame ?? .zero, height: shelfHeight),
       styleMask: [.nonactivatingPanel, .closable, .fullSizeContentView],
       backing: .buffered,
       defer: false
@@ -42,7 +40,7 @@ final class FloatingPanel<Content: View>: NSPanel {
   // Keep the panel itself reusable, but don't subscribe to clipboard changes
   // or run SwiftUI's relative date updates while it is hidden.
   private func mountShelf() {
-    let host = NSHostingView(rootView: makeContent().ignoresSafeArea())
+    let host = NSHostingView(rootView: ContentView().ignoresSafeArea())
     host.sizingOptions = []
     contentView = host
     for view in [contentView, contentView?.superview].compactMap({ $0 }) {

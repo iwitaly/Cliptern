@@ -13,7 +13,7 @@ struct ContentView: View {
 
   private var items: [HistoryItemDecorator] { app.history.items.toArray() }
   private var selected: UUID? { app.navigator.leadHistoryItem?.id }
-  private var panel: FloatingPanel<ContentView>? { app.appDelegate?.panel }
+  private var panel: FloatingPanel? { app.appDelegate?.panel }
 
   var body: some View {
     let clips = items

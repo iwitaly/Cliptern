@@ -14,7 +14,7 @@ extension SharedStateTests {
     func shelfGeometry() {
       let display = NSRect(x: -3440, y: 170, width: 3440, height: 1440)
       for (request, expected) in [(180, 220), (307, 307), (600, 400)] {
-        let frame = FloatingPanel<ContentView>.shelfFrame(on: display, height: CGFloat(request))
+        let frame = FloatingPanel.shelfFrame(on: display, height: CGFloat(request))
         #expect(frame == NSRect(x: -3440, y: 170, width: 3440, height: CGFloat(expected)))
       }
     }
