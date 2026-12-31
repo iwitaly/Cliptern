@@ -48,7 +48,7 @@ verify_sparkle_app() {
       lipo "$executable" -verify_arch arm64 x86_64
     done
   fi
-  entitlements=$(codesign --display --entitlements - "$app" 2>/dev/null | plutil -convert xml1 -o - -)
+  entitlements=$(codesign --display --xml --entitlements - "$app" 2>/dev/null | plutil -convert xml1 -o - -)
   grep -F "<string>$bundle_id-spks</string>" <<<"$entitlements" >/dev/null
   grep -F "<string>$bundle_id-spki</string>" <<<"$entitlements" >/dev/null
   grep -F '<key>com.apple.security.app-sandbox</key>' <<<"$entitlements" >/dev/null
