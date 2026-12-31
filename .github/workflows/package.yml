@@ -5,10 +5,10 @@ on:
       runner:
         type: choice
         description: macOS build image
-        default: xcode-27
+        default: macos-26
         options:
-          - xcode-27
           - macos-26
+          - xcode-27
 
 permissions:
   contents: read
@@ -38,8 +38,7 @@ jobs:
             -onlyUsePackageVersionsFromResolvedFile \
             -only-testing:ClipternTests/SharedStateTests/ShelfWindowTests \
             -only-testing:ClipternTests/StorageTests \
-            -only-testing:ClipternTests/SharedStateTests/ClipboardTests/previousReplayMarker \
-            -only-testing:ClipternTests/SharedStateTests/ClipboardTests/copyString \
+            -only-testing:ClipternTests/SharedStateTests/ClipboardTests \
             -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/Shelf.xcresult" test
           xcrun xcresulttool get test-results tests --path "$RUNNER_TEMP/Shelf.xcresult" > "$RUNNER_TEMP/tests.json"
           for test in deleteShelfSelection storeLocation previousReplayMarker copyString; do
