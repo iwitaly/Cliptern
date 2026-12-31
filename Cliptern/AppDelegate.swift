@@ -1,5 +1,6 @@
 import Defaults
 import KeyboardShortcuts
+import Sparkle
 import SwiftUI
 
 class AppDelegate: NSObject, NSApplicationDelegate {
@@ -139,6 +140,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     Task { try? await AppState.shared.history.load() }
 
     panel = FloatingPanel(shelfHeight: Defaults[.shelfHeight])
+    ClipternUpdater.shared.start()
   }
 
   func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -229,5 +231,68 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         KeyboardShortcuts.disable(name)
       }
     }
+  }
+}
+
+/// Keep a single update session alive even when the shelf releases its SwiftUI views.
+@MainActor
+final class ClipternUpdater: NSObject, ObservableObject, SPUStandardUserDriverDelegate {
+  static let shared = ClipternUpdater()
+
+  private var controller: SPUStandardUpdaterController?
+  @Published private(set) var canCheck = false
+  @Published private(set) var updateAvailable = false
+  @Published private var checksEnabled = false
+  @Published private var downloadsEnabled = false
+
+  var isPublicRelease: Bool {
+    Bundle.main.object(forInfoDictionaryKey: "ClipternUpdateChannel") as? String == "public"
+  }
+
+  func start() {
+    // Never replace a personally signed installation with the public release.
+    guard isPublicRelease, controller == nil, !AppDelegate.isTesting,
+          ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
+    let controller = SPUStandardUpdaterController(startingUpdater: false, updaterDelegate: nil, userDriverDelegate: self)
+    self.controller = controller
+    let updater = controller.updater
+    updater.publisher(for: \.canCheckForUpdates).assign(to: &$canCheck)
+    updater.publisher(for: \.automaticallyChecksForUpdates).assign(to: &$checksEnabled)
+    updater.publisher(for: \.automaticallyDownloadsUpdates).assign(to: &$downloadsEnabled)
+    controller.startUpdater()
+  }
+
+  // Sparkle persists these settings and can change them from its own dialogs.
+  var automaticallyChecks: Bool {
+    get { checksEnabled }
+    set { controller?.updater.automaticallyChecksForUpdates = newValue }
+  }
+
+  var automaticallyInstalls: Bool {
+    get { checksEnabled && downloadsEnabled }
+    set { controller?.updater.automaticallyDownloadsUpdates = newValue }
+  }
+
+  func checkForUpdates() {
+    guard canCheck else { return }
+    controller?.checkForUpdates(nil)
+  }
+
+  // Cliptern has no Dock icon. Surface a scheduled update on the shelf without
+  // stealing focus from the document the user is working in.
+  var supportsGentleScheduledUpdateReminders: Bool { true }
+
+  func standardUserDriverWillHandleShowingUpdate(
+    _ handleShowingUpdate: Bool, forUpdate update: SUAppcastItem, state: SPUUserUpdateState
+  ) {
+    updateAvailable = !state.userInitiated
+  }
+
+  func standardUserDriverDidReceiveUserAttention(forUpdate update: SUAppcastItem) {
+    updateAvailable = false
+  }
+
+  func standardUserDriverWillFinishUpdateSession() {
+    updateAvailable = false
   }
 }

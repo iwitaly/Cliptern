@@ -5,6 +5,7 @@ import LaunchAtLogin
 import Settings
 
 struct GeneralSettingsPane: View {
+  @ObservedObject private var updates = ClipternUpdater.shared
   @Default(.shelfPastePlain) private var shelfPastePlain
   @Default(.shelfSeparator) private var shelfSeparator
   @Default(.searchMode) private var searchMode
@@ -69,7 +70,7 @@ struct GeneralSettingsPane: View {
           .frame(maxWidth: 312, alignment: .leading)
       }
 
-      Settings.Section(label: { Text("Join text clips", tableName: "GeneralSettings") }) {
+      Settings.Section(bottomDivider: true, label: { Text("Join text clips", tableName: "GeneralSettings") }) {
         Picker("", selection: $shelfSeparator) {
           Text("New line", tableName: "GeneralSettings").tag(ShelfSeparator.newLine.rawValue)
           Text("Space", tableName: "GeneralSettings").tag(ShelfSeparator.space.rawValue)
@@ -79,6 +80,41 @@ struct GeneralSettingsPane: View {
         .accessibilityLabel(Text("Join text clips", tableName: "GeneralSettings"))
         .pickerStyle(.segmented)
         .frame(width: 280)
+      }
+
+      Settings.Section(label: { Text("Updates", tableName: "GeneralSettings") }) {
+        if updates.isPublicRelease {
+          Toggle(isOn: $updates.automaticallyChecks) {
+            Text("Automatically check for updates", tableName: "GeneralSettings")
+          }
+          Toggle(isOn: $updates.automaticallyInstalls) {
+            Text("Automatically install updates", tableName: "GeneralSettings")
+          }
+          .disabled(!updates.automaticallyChecks)
+        } else {
+          Text(
+            "To update this local build with the same signing identity, run ./build-local.sh from the project folder.",
+            tableName: "GeneralSettings"
+          )
+            .font(.callout)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: 312, alignment: .leading)
+        }
+
+        HStack(spacing: 10) {
+          if updates.isPublicRelease {
+            Button(action: updates.checkForUpdates) {
+              Text("Check for Updates…", tableName: "GeneralSettings")
+            }
+            .disabled(!updates.canCheck)
+          }
+          if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
+            Text(verbatim: "Cliptern " + version)
+              .font(.callout)
+              .foregroundStyle(.secondary)
+          }
+        }
       }
     }
   }

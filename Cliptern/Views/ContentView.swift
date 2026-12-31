@@ -4,6 +4,7 @@ import SwiftUI
 
 struct ContentView: View {
   @State private var app = AppState.shared
+  @ObservedObject private var updates = ClipternUpdater.shared
   @Default(.shelfPastePlain) private var pastePlain
   @Default(.shelfCardWidth) private var cardWidth
   // The target is known before the first frame, even if the freshly mounted
@@ -86,6 +87,16 @@ struct ContentView: View {
             .padding(.horizontal, 10)
             .frame(height: 26)
             .background(Color.blue.opacity(0.16), in: Capsule())
+        }
+        if updates.updateAvailable {
+          Button(action: showUpdate) {
+            Image(systemName: "arrow.down.circle.fill").font(.system(size: 18))
+          }
+          .buttonStyle(.plain)
+          .foregroundStyle(Color.accentColor)
+          .help(Text("Update available", tableName: "GeneralSettings"))
+          .accessibilityLabel(Text("Update available", tableName: "GeneralSettings"))
+          .disabled(!updates.canCheck)
         }
         options
       }
@@ -182,6 +193,11 @@ struct ContentView: View {
     Accessibility.showPasteSettings(for: target)
   }
 
+  private func showUpdate() {
+    panel?.dismissForPaste()
+    updates.checkForUpdates()
+  }
+
   private var options: some View {
     Menu {
       Button(pastePlain ? "Paste     ⇧↩" : "Paste     ↩") {
@@ -199,6 +215,12 @@ struct ContentView: View {
       Button("Settings…") {
         panel?.dismissForPaste()
         app.openPreferences()
+      }
+      if updates.isPublicRelease {
+        Button(action: showUpdate) {
+          Text("Check for Updates…", tableName: "GeneralSettings")
+        }
+        .disabled(!updates.canCheck)
       }
       if !canPaste {
         Button("Allow automatic paste…", action: showPasteSettings)

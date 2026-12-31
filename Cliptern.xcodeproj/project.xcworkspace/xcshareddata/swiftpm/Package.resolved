@@ -1,5 +1,4 @@
 {
-  "originHash" : "c87ef91eb09c84d6a3055ba0db7078026726ed4c60c2ae4146a31e29cc30135d",
   "pins" : [
     {
       "identity" : "defaults",
@@ -56,6 +55,15 @@
       }
     },
     {
+      "identity" : "sparkle",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sparkle-project/Sparkle",
+      "state" : {
+        "revision" : "436ee087635f9632a2337e3f8ad0d91a6daeff65",
+        "version" : "2.11.2"
+      }
+    },
+    {
       "identity" : "swift-log",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-log",
@@ -83,5 +91,5 @@
       }
     }
   ],
-  "version" : 3
+  "version" : 2
 }

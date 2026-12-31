@@ -21,3 +21,9 @@
 "New line" = "Перенос";
 "Space" = "Пробел";
 "Comma" = "Запятая";
+"Updates" = "Обновления";
+"Automatically check for updates" = "Автоматически проверять обновления";
+"Automatically install updates" = "Автоматически устанавливать обновления";
+"Check for Updates…" = "Проверить обновления…";
+"Update available" = "Доступно обновление";
+"To update this local build with the same signing identity, run ./build-local.sh from the project folder." = "Чтобы обновить локальную сборку с прежней подписью, запусти ./build-local.sh из папки проекта.";

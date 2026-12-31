@@ -30,5 +30,31 @@
 	<string>NSApplication</string>
 	<key>ClipternPreviousPasteboardType</key>
 	<string>$(CLIPTERN_PREVIOUS_PASTEBOARD_TYPE)</string>
+	<key>ClipternUpdateChannel</key>
+	<string>$(CLIPTERN_UPDATE_CHANNEL)</string>
+	<key>SUFeedURL</key>
+	<string>https://raw.githubusercontent.com/iwitaly/Cliptern/updates/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>$(CLIPTERN_SPARKLE_PUBLIC_KEY)</string>
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
+	<key>SUEnableDownloaderService</key>
+	<true/>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+	<key>SURequireSignedFeed</key>
+	<true/>
+	<key>SURequireFeedBundleIdentifier</key>
+	<true/>
+	<key>SUSignedFeedFailureExpirationInterval</key>
+	<integer>0</integer>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+	<key>SUAutomaticallyUpdate</key>
+	<false/>
+	<key>SUEnableSystemProfiling</key>
+	<false/>
 </dict>
 </plist>

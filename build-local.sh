@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 source scripts/identity.sh
+source scripts/sparkle-signing.sh
 default_dir="$HOME/Downloads/Cliptern"
 previous_dir="$HOME/Downloads/${bundle_id##*.}"
 work="$(mktemp -d "${TMPDIR:-/tmp}/cliptern-build.XXXXXXXX")"
@@ -82,6 +83,7 @@ if [[ "${1:-}" == --check-signing ]]; then exit 0; fi
 xcrun swiftc scripts/CheckInstance.swift -o "$work/instance"
 check_instance "${installed:-$app}" before
 cat > "$work/Signing.xcconfig" <<EOF
+CLIPTERN_UPDATE_CHANNEL = local
 CODE_SIGN_STYLE = Manual
 CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO
 CODE_SIGN_IDENTITY = $identity
@@ -89,9 +91,11 @@ CODE_SIGN_IDENTITY[sdk=macosx*] = $identity
 EOF
 xcodebuild -project Cliptern.xcodeproj -scheme Cliptern -configuration Release \
   -destination 'platform=macOS' -derivedDataPath "$work/DerivedData" \
-  -xcconfig "$work/Signing.xcconfig" build
+  -onlyUsePackageVersionsFromResolvedFile -xcconfig "$work/Signing.xcconfig" build
 product="$work/DerivedData/Build/Products/Release/Cliptern.app"
 validate_bundle "$product"
+sign_sparkle_app "$product" "$identity" --timestamp=none
+verify_sparkle_app "$product" local development
 /usr/bin/codesign --verify --deep --strict -R="anchor apple generic and identifier \"$bundle_id\"" "$product"
 [[ "$(signer "$product" candidate)" == "$identity" ]] || fail "Xcode used a different signing certificate."
 if [[ -n "$previous_requirement" ]]; then

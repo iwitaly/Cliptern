@@ -21,3 +21,9 @@
 "New line" = "New line";
 "Space" = "Space";
 "Comma" = "Comma";
+"Updates" = "Updates";
+"Automatically check for updates" = "Automatically check for updates";
+"Automatically install updates" = "Automatically install updates";
+"Check for Updates…" = "Check for Updates…";
+"Update available" = "Update available";
+"To update this local build with the same signing identity, run ./build-local.sh from the project folder." = "To update this local build with the same signing identity, run ./build-local.sh from the project folder.";

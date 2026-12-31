@@ -34,8 +34,11 @@ jobs:
           "$RUNNER_TEMP/test-shelf"
       - name: Test the shelf and upgrades with isolated data
         run: |
+          source scripts/sparkle-signing.sh
+          adhoc_entitlements "$RUNNER_TEMP/adhoc.entitlements"
           xcodebuild -project Cliptern.xcodeproj -scheme Cliptern -configuration Debug \
             -destination 'platform=macOS' -derivedDataPath "$CLIPTERN_DERIVED_DATA" \
+            CLIPTERN_ENTITLEMENTS="$RUNNER_TEMP/adhoc.entitlements" CLIPTERN_UPDATE_CHANNEL=local \
             -onlyUsePackageVersionsFromResolvedFile \
             -only-testing:ClipternTests/SharedStateTests/ShelfWindowTests \
             -only-testing:ClipternTests/StorageTests \
