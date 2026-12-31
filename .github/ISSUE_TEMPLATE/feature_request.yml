@@ -1,0 +1,17 @@
+name: Suggest a Cliptern feature
+description: Describe a clipboard task you want to make easier.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: What are you trying to do?
+      description: Use fictional examples and keep private clipboard contents out of this public report.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How would you like Cliptern to work?
+    validations:
+      required: true

@@ -1,0 +1,27 @@
+struct Selection<Item: Equatable> {
+  var items: [Item]
+
+  init(items: [Item] = []) {
+    self.items = items
+  }
+
+  var count: Int {
+    return items.count
+  }
+
+  var first: Item? {
+    return items.first
+  }
+
+  func forEach(_ body: (Int, Item) throws -> Void) rethrows {
+    try items.enumerated().forEach(body)
+  }
+
+  mutating func remove(_ item: Item) {
+    items.removeAll { $0 == item }
+  }
+
+  mutating func add(_ item: Item) {
+    items.append(item)
+  }
+}
