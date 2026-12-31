@@ -1,0 +1,16 @@
+"Title" = "Appearance";
+"PinToTop" = "Top";
+"PinToBottom" = "Bottom";
+"HighlightMatchColor" = "Color";
+"HighlightMatchBold" = "Bold";
+"HighlightMatchItalic" = "Italic";
+"HighlightMatchUnderline" = "Underline";
+"ShowMenuIcon" = "Show menu icon";
+"ShowRecentCopyInMenuBar" = "Show the latest clip next to the icon";
+"Theme" = "Theme";
+"System" = "System";
+"Light" = "Light";
+"Dark" = "Dark";
+"Card width" = "Card width";
+"Panel height" = "Panel height";
+"Menu bar" = "Menu bar";

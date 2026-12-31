@@ -1,0 +1,28 @@
+name: Report a Cliptern bug
+description: Tell us what happened and how to reproduce it.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use made-up clips and remove private information from screenshots. Please keep clipboard databases, settings dumps and signing files private.
+  - type: input
+    id: versions
+    attributes:
+      label: Cliptern version, macOS version and installation method
+      placeholder: Cliptern 3.1.1, macOS 15.6, Homebrew
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the destination app and any shortcuts you pressed.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+    validations:
+      required: true
